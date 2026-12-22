@@ -1,0 +1,2 @@
+# SossoBot
+A discord bot.
