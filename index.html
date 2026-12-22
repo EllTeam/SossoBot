@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sosso Bot – Discord Mod- & Utility-bot</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #1e1f22 0%, #2b2d31 100%);
+            color: #f2f3f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: #313338;
+            max-width: 540px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 36px 28px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            border: 1px solid #3f4147;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(35, 165, 90, 0.15);
+            color: #23a55a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(35, 165, 90, 0.3);
+        }
+        h1 { font-size: 2.1rem; margin-bottom: 10px; }
+        p.subtitle { color: #b5bac1; font-size: 1.05rem; line-height: 1.5; margin-bottom: 28px; }
+        .btn {
+            display: inline-block;
+            background: #5865F2;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 15px 32px;
+            border-radius: 10px;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+        }
+        .btn:hover { background: #4752C4; transform: translateY(-2px); }
+        .commands {
+            margin-top: 32px;
+            text-align: left;
+            background: #2b2d31;
+            padding: 18px 20px;
+            border-radius: 12px;
+            border: 1px solid #3f4147;
+        }
+        .commands h3 { font-size: 0.95rem; color: #b5bac1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+        .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 0.92rem; color: #dbdee1; }
+        code { background: #1e1f22; padding: 2px 6px; border-radius: 5px; color: #949cf7; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge">● Online 24/7</div>
+        <h1>🦁 Sosso Bot</h1>
+        <p class="subtitle">En snabb, trygg och smidig svensk modererings- och utility-bot för din Discord-server.</p>
+        <a href="https://discord.com/oauth2/authorize?client_id=1584606741591625790" target="_blank" class="btn">➕ Bjud in Sosso Bot</a>
+
+        <div class="commands">
+            <h3>Populära kommandon (Prefix: ?)</h3>
+            <div class="cmd-grid">
+                <div><code>?ban</code> / <code>?unban</code></div>
+                <div><code>?kick</code></div>
+                <div><code>?mute 10m</code> / <code>?unmute</code></div>
+                <div><code>?clear 50</code></div>
+                <div><code>?roleadd</code> / <code>?roleremove</code></div>
+                <div><code>?userinfo</code> & <code>?roles</code></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
