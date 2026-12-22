@@ -1,8 +1,32 @@
 import os
 import re
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 import discord
 from discord.ext import commands
 from datetime import timedelta
+
+# --- HÅLL BOTEN VAKEN FÖR RENDER + UPTIMEROBOT ---
+class KeepAliveHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Sosso Bot is alive!")
+
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+
+    def log_message(self, format, *args):
+        return
+
+def run_web_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(("0.0.0.0", port), KeepAliveHandler)
+    server.serve_forever()
+
+threading.Thread(target=run_web_server, daemon=True).start()
+# -------------------------------------------------
 
 TOKEN = os.getenv("TOKEN")
 if not TOKEN and os.path.exists("token.txt"):
@@ -70,7 +94,7 @@ async def mute(ctx, member: discord.Member, duration: str, *, reason="Ingen anle
     if seconds <= 0:
         return await ctx.send("❌ Ogiltig tid! Använd t.ex. `30s`, `10m`, `2h`, `3d` eller `1w` (eller `\"2 veckor\"`).")
 
-    if seconds > 2419200:  # Discords maxgräns är 28 dagar (4 veckor)
+    if seconds > 2419200:
         return await ctx.send("❌ Maxtiden för timeout i Discord är **28 dagar** (`4w`).")
 
     await member.timeout(timedelta(seconds=seconds), reason=reason)
